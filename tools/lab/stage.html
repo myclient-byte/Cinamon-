@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf8"><title>stage</title><style>body{margin:0;background:#1b1a18}canvas{display:block;width:1280px;height:760px}</style><body><canvas id="c"></canvas><script type="module">
+import { createStage } from '../../src/three/stage.ts'; import { flavours, FIRST_FLAVOUR } from '../../src/content/flavours.ts';
+const s = createStage({canvas:document.getElementById('c'), first: flavours.find(f=>f.id===FIRST_FLAVOUR), spot:()=>({x:820,y:400,size:620,chalk:1}), small:false, still:false});
+s.freeze(); window.s=s; window.fl=flavours; document.title='done';
+</script>

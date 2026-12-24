@@ -1,0 +1,1 @@
+{ "extends": "astro/tsconfigs/strict", "include": ["src", "tools/lab/*.ts", ".astro/types.d.ts"], "exclude": ["dist"], "compilerOptions": { "noUnusedLocals": false } }

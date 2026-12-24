@@ -1,0 +1,54 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+// An original drawing for this site: a wasp baker who has found a different kind of nest.
+// Listed from back to front. `d` is a shape to colour in, `ink` is a line on top of it.
+type Part = { r?: string; d?: string; ink?: string; at?: string; dots?: [number, number, number][] };
+const circle = (x: number, y: number, a: number, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`;
+const heart = 'M0 26c-34-24-28-52-10-52 8 0 10 8 10 8s2-8 10-8c18 0 24 28-10 52z';
+const parts: Part[] = [
+  { r: 'wall', d: 'M22 22h596v556H22z' },
+  { r: 'table', d: 'M22 578h596v160H22z' },
+  ...[0, 1, 2, 3, 4].map((i) => ({ r: 'petal' + i, d: 'M0-13c-19-14-15-47 0-51 15 4 19 37 0 51z', at: `translate(100 112) rotate(${i * 72})` })),
+  { r: 'middle', d: circle(100, 112, 15) },
+  { r: 'heart1', d: heart, at: 'translate(560 250)' },
+  { r: 'heart2', d: heart, at: 'translate(86 318) scale(.8)' },
+  { r: 'plate', d: circle(320, 640, 268, 64) },
+  { ink: 'M98 654c44 26 128 38 222 38s178-12 222-38' },
+  { r: 'bun', d: 'M118 420c-8 70 0 142 34 184 32 38 304 38 336 0 34-42 42-114 34-184z' },
+  { ink: 'M150 520c4 28 10 50 22 66M470 588c10-14 16-32 20-52' },
+  { r: 'cream', d: 'M94 424c-12-54 40-100 108-120 70-20 166-20 236 0 68 20 120 66 108 120-6 38-44 42-62 20-14 34-50 34-66 4-16 34-60 34-76 4-16 36-62 36-78 0-18 34-58 34-76 0-16 28-50 30-64 0-10 18-24 8-30-28z' },
+  { r: 'glaze', d: 'M126 392c0-50 88-90 194-90s194 40 194 90c0 24-10 40-24 40-14 0-14-24-28-24-16 0-8 86-32 86-24 0-14-78-34-78-16 0-14 34-32 34s-14-34-30-34c-24 0-10 112-36 112-24 0-14-108-34-108-16 0-14 42-32 42s-14-48-30-48c-20 0-14 66-36 66-20 0-12-62-24-62-8 0-16-10-16-26z' },
+  { r: 'swirl3', d: circle(320, 366, 134, 38) }, { r: 'swirl2', d: circle(316, 364, 90, 25) }, { r: 'swirl1', d: circle(312, 362, 44, 12) },
+  { ink: 'M300 288l-10 54M330 292l2 58M362 286l14 52' },
+  { r: 'wingA', d: 'M338 206c-66-46-90-128-40-146 52-14 74 70 52 146z' }, { ink: 'M334 176c-24-28-34-56-28-84' },
+  { r: 'wingB', d: 'M350 206c20-84 98-146 138-114 32 34-42 106-126 124z' }, { ink: 'M382 182c18-34 44-58 78-66' },
+  { r: 'sting', d: 'M412 228l44 18-44 14z' },
+  { r: 'stripe1', d: 'M262 244c0-30 28-48 58-48v98c-30-2-58-20-58-50z' },
+  { r: 'stripe2', d: 'M320 196c14-1 28 0 42 4v88c-14 4-28 6-42 6z' },
+  { r: 'stripe3', d: 'M362 200c32 6 56 22 58 44-2 22-26 40-58 44z' },
+  { ink: 'M190 224c-18-2-28-14-28-30M186 244c-18 4-34-2-42-16', dots: [[162, 190, 6], [142, 225, 6]] },
+  { r: 'face', d: circle(232, 240, 47) },
+  { r: 'hat', d: 'M196 200c-30-8-28-52 8-50 6-32 58-34 66-4 36-4 40 40 8 50l-4 16c-24-12-52-12-74 0z' },
+  { ink: 'M218 180l3 14M242 176v16M212 260c8 14 28 14 38 0', dots: [[214, 236, 5.5], [246, 236, 5.5]] },
+  { r: 'stick1', d: 'M66 592l112 58-12 24L54 616z' }, { ink: 'M76 608l98 50' },
+  { r: 'stick2', d: 'M48 656l126-12 3 27-126 12z' }, { ink: 'M62 668l104-10' },
+  { r: 'handle', d: 'M584 566c50-8 52 62-4 64v-16c32-2 30-36 2-32z' },
+  { r: 'cup', d: 'M490 548h104l-10 106c-2 18-82 18-84 0z' }, { r: 'coffee', d: circle(542, 548, 52, 13) },
+  { ink: 'M526 520c-9-11 9-18 0-32M556 520c-9-11 9-18 0-32' },
+];
+---
+<svg id="sheet" viewBox="0 0 640 760" role="img" aria-label={label} data-t-aria="kids.view" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="wax" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09 .42" numOctaves="3" seed="8" result="n" /><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.2" result="m" /><feComposite in="SourceGraphic" in2="m" operator="in" /></filter>
+  </defs>
+  <rect width="640" height="760" fill="#fffdf7" />
+  {parts.map((p) => (
+    <g transform={p.at}>
+      {p.d && <path d={p.d} fill="#fffdf7" />}
+      {p.d && <path data-r={p.r} d={p.d} fill="#fffdf7" />}
+      <path d={p.d ?? p.ink} fill="none" stroke="#1d1a17" stroke-width={p.d ? 5 : 4} stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
+      {p.dots?.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#1d1a17" pointer-events="none" />)}
+    </g>
+  ))}
+</svg>

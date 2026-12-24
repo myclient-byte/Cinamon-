@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import Sheet from './Sheet.astro';
+import Map from './Map.astro';
+import Mark from './Mark.astro';
+import { flavours, flavourById, FIRST_FLAVOUR, type Lang } from '../content/flavours';
+import { site, SIZES } from '../content/site';
+import { price, t, type Key } from '../content/words';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = (k: Key, v = {}) => t(lang, k, v);
+const first = flavourById(FIRST_FLAVOUR);
+const base = lang === 'sk' ? '/' : '/en/';
+const steps = [
+  { n: 1, img: 'cesto', w: 456, h: 608 }, { n: 2, img: 'skorica', w: 520, h: 676 }, { n: 3, img: 'rolovanie', w: 522, h: 472 },
+  { n: 4, img: 'krajanie', w: 520, h: 490 }, { n: 5, img: 'pec', w: 520, h: 694 }, { n: 6, img: 'krem', w: 522, h: 696 },
+  { n: 7, img: 'poleva', w: 414, h: 490 }, { n: 8, img: 'krabica', w: 520, h: 696 },
+];
+const pens = [['c.red', '#d5262f'], ['c.orange', '#f08a24'], ['c.yellow', '#f6cf3a'], ['c.green', '#4d9a4b'], ['c.blue', '#3f7fc4'], ['c.purple', '#8157a8'], ['c.pink', '#ee8fb0'], ['c.brown', '#8a5327']] as const;
+---
+<Base lang={lang} path="">
+  <main>
+  <div class="stage" id="stage" style={`--paper:${first.paper};--ink:${first.ink}`}>
+    <canvas class="roll" id="roll" aria-hidden="true"></canvas>
+
+    <section class="hero">
+      <header class="top">
+        <Mark href={base} />
+        <nav class="links" aria-label={T('nav.label')} data-t-aria="nav.label">
+          <a href="#polevy" data-t="nav.rolls">{T('nav.rolls')}</a>
+          <a href="#ako" data-t="nav.story">{T('nav.story')}</a>
+          <a href="#krabica" data-t="nav.box">{T('nav.box')}</a>
+          <a href="#omalovanka" data-t="nav.kids">{T('nav.kids')}</a>
+          <a href="#kde" data-t="nav.visit">{T('nav.visit')}</a>
+        </nav>
+        <a class="lang" href={lang === 'sk' ? '/en/' : '/'} data-lang-switch data-t="lang.label">{T('lang.label')}</a>
+      </header>
+      <div class="hero-text" id="obsah" tabindex="-1">
+        <h1 data-t="hero.title">{T('hero.title')}</h1>
+        <p class="lead" data-t="hero.text">{T('hero.text')}</p>
+        <div class="actions">
+          <a class="btn chalky" href="#polevy" data-t="hero.cta">{T('hero.cta')}</a>
+          <a class="btn line" href="#kde" data-t="hero.visit">{T('hero.visit')}</a>
+        </div>
+        <p class="status" data-open></p>
+      </div>
+      <div class="spot" id="spot-hero"><img id="still" data-src={`/img/rolls/${first.id}.webp`} width="760" height="620" alt={T('hero.alt')} data-t-alt="hero.alt" hidden /><noscript><img src={`/img/rolls/${first.id}.webp`} width="760" height="620" alt={T('hero.alt')} /></noscript></div>
+    </section>
+
+    <section class="picker" id="polevy" aria-labelledby="pick-name">
+      <div class="paper" aria-hidden="true"></div><div class="paper next" aria-hidden="true"></div>
+      <div class="pick-info">
+        <h2 class="pick-name" id="pick-name" aria-live="polite">{first.name[lang]}</h2>
+        <p class="pick-price"><strong id="pick-price">{price(lang, first.price)}</strong> <span id="pick-tag">{first.popular ? T('pick.popular') : ''}</span></p>
+        <p class="pick-text" id="pick-text">{first.text[lang]}</p>
+      </div>
+      <div class="spot" id="spot-pick"></div>
+      <div class="pick-add">
+        <button class="btn solid" id="add" type="button" data-t="pick.add">{T('pick.add')}</button>
+        <a class="pick-count" id="pick-count" href="#krabica" hidden></a>
+      </div>
+      <fieldset class="glazes">
+        <legend data-t="pick.title">{T('pick.title')}</legend>
+        <div class="glaze-list">
+          {flavours.map((f) => (
+            <label class={`glaze${f.id === first.id ? ' on' : ''}`}>
+              <input type="radio" name="glaze" value={f.id} checked={f.id === first.id} />
+              <img src={`/img/rolls/${f.id}-s.webp`} width="88" height="72" alt="" decoding="async" fetchpriority="low" />
+              <span class="glaze-name" data-fn={f.id}>{f.name[lang]}</span>
+              <span class="glaze-price" data-price={f.price}>{price(lang, f.price)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </section>
+  </div>
+
+  <section class="story" id="ako">
+    <div class="drips" aria-hidden="true"></div>
+    <div class="story-head">
+      <h2 data-t="story.title">{T('story.title')}</h2>
+      <p class="lead" data-t="story.text">{T('story.text')}</p>
+    </div>
+    <div class="strip" id="line">
+      <svg class="ribbon" id="ribbon" aria-hidden="true"></svg>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class={`step step-${s.n}`}>
+            <img src={`/img/shop/${s.img}.webp`} width={s.w} height={s.h} alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3 data-t={`s${s.n}.t`}>{T(`s${s.n}.t` as Key)}</h3>
+              <p data-t={`s${s.n}.d`}>{T(`s${s.n}.d` as Key)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="nest" id="nest"></div>
+    </div>
+  </section>
+
+  <section class="table" id="krabica">
+    <div class="boxing">
+      <div class="box-view">
+        <canvas id="box" role="img" aria-label={T('box.view')} data-t-aria="box.view"></canvas>
+        <ul class="box-flat" id="box-flat" hidden></ul>
+      </div>
+      <div class="box-side">
+        <h2 data-t="box.title">{T('box.title')}</h2>
+        <div id="box-build">
+          <p data-t="box.text">{T('box.text')}</p>
+          <fieldset class="sizes">
+            <legend data-t="box.size">{T('box.size')}</legend>
+            {SIZES.map((n) => <label><input type="radio" name="size" value={n} checked={n === 6} /><span>{n}</span></label>)}
+            <button type="button" class="text" id="mix" data-t="box.mix">{T('box.mix')}</button>
+            <button type="button" class="text" id="love" data-t="box.love">{T('box.love')}</button>
+            <button type="button" class="text" id="empty" data-t="box.empty">{T('box.empty')}</button>
+          </fieldset>
+          <div class="chips">
+            {flavours.map((f) => (
+              <button type="button" class="chip" data-add={f.id} aria-label={T('box.putin', { x: f.name[lang] })}>
+                <img src={`/img/rolls/${f.id}-s.webp`} width="88" height="72" alt="" loading="lazy" />
+                <span data-fn={f.id}>{f.name[lang]}</span>
+              </button>
+            ))}
+          </div>
+          <div class="box-foot">
+            <p class="total"><span data-t="box.total">{T('box.total')}</span> <strong id="total"></strong></p>
+            <button type="button" class="btn dark" id="close-box" disabled></button>
+          </div>
+        </div>
+        <div class="slip" id="slip" hidden tabindex="-1">
+          <p data-t="box.done">{T('box.done')}</p>
+          <pre id="order"></pre>
+          <div class="actions">
+            <button type="button" class="btn dark" id="copy" data-t="box.copy">{T('box.copy')}</button>
+            <a class="btn line" href={`tel:${site.phone}`} data-t="box.call">{T('box.call')}</a>
+          </div>
+          <button type="button" class="text" id="reopen" data-t="box.open">{T('box.open')}</button>
+        </div>
+        <ul class="sr" id="box-list" aria-label={T('box.contents')} data-t-aria="box.contents"></ul>
+      </div>
+    </div>
+
+    <div class="kids" id="omalovanka">
+      <div class="kids-text">
+        <h2 data-t="kids.title">{T('kids.title')}</h2>
+        <p data-t="kids.text">{T('kids.text')}</p>
+        <div class="pens" role="radiogroup" aria-label={T('kids.pens')} data-t-aria="kids.pens">
+          {pens.map(([k, c], i) => (
+            <label class={`pen${i === 1 ? ' on' : ''}`} style={`--c:${c}`}><input type="radio" name="pen" value={c} checked={i === 1} /><span class="sr" data-t={k}>{T(k)}</span></label>
+          ))}
+        </div>
+        <div class="actions">
+          <button type="button" class="btn dark" id="save" data-t="kids.save">{T('kids.save')}</button>
+          <button type="button" class="text" id="reset" data-t="kids.reset">{T('kids.reset')}</button>
+        </div>
+      </div>
+      <div class="sheet"><Sheet label={T('kids.view')} /></div>
+      <img class="kids-photo" src="/img/shop/stol.webp" width="522" height="696" alt={T('kids.photo')} data-t-alt="kids.photo" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <section class="visit" id="kde">
+    <h2 data-t="visit.title">{T('visit.title')}</h2>
+    <div class="visit-grid">
+      <div class="map">
+        <Map lang={lang} />
+        <div class="actions">
+          <a class="btn chalky" href={site.mapsUrl} target="_blank" rel="noopener" data-t="visit.map">{T('visit.map')}</a>
+          <a class="btn line" href={`tel:${site.phone}`}><span data-t="visit.call">{T('visit.call')}</span> {site.phoneShown}</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div>
+          <h3 data-t="visit.hours">{T('visit.hours')}</h3>
+          <p class="status" data-open></p>
+          <dl>
+            <div><dt data-t="visit.week">{T('visit.week')}</dt><dd>12.00 – 18.30</dd></div>
+            <div><dt data-t="visit.weekend">{T('visit.weekend')}</dt><dd>11.00 – 18.00</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 data-t="visit.drinks">{T('visit.drinks')}</h3>
+          <p data-t="visit.drinksText">{T('visit.drinksText')}</p>
+        </div>
+        <div>
+          <h3 data-t="visit.delivery">{T('visit.delivery')}</h3>
+          <ul class="deliver">
+            <li><a href={site.wolt} target="_blank" rel="noopener" data-t="visit.wolt">{T('visit.wolt')}</a><span data-t="visit.woltScore">{T('visit.woltScore')}</span></li>
+            <li><a href={site.bistro} target="_blank" rel="noopener" data-t="visit.bistro">{T('visit.bistro')}</a><span data-t="visit.bistroScore">{T('visit.bistroScore')}</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <p>{site.name}, {site.street}, {site.city}</p>
+      <p><a href={site.instagram} target="_blank" rel="noopener">Instagram</a><a href={site.facebook} target="_blank" rel="noopener">Facebook</a><a href={`${base}menu/`} data-menu data-t="nav.menu">{T('nav.menu')}</a></p>
+      <p class="quiet"><span data-t="visit.googleScore">{T('visit.googleScore')}</span>. <span data-t="foot.photos">{T('foot.photos')}</span>.</p>
+    </footer>
+  </section>
+
+  </main>
+  <nav class="bar" aria-label={T('nav.label')} data-t-aria="nav.label">
+    <a href="#polevy" data-t="nav.rolls">{T('nav.rolls')}</a>
+    <a href="#krabica"><span data-t="nav.box">{T('nav.box')}</span> <b id="bar-count"></b></a>
+    <a href="#kde" data-t="nav.visit">{T('nav.visit')}</a>
+  </nav>
+  <script>import '../scripts/home';</script>
+</Base>

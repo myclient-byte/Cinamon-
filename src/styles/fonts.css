@@ -1,0 +1,5 @@
+/* Gluten and Onest, both under the SIL Open Font License. Cut down to the letters of Central European languages. */
+@font-face { font-family: 'Gluten Variable'; src: url(../fonts/gluten-latin.woff2) format('woff2'); font-weight: 500 800; font-display: swap; unicode-range: U+0-FF, U+2013-201E, U+2026, U+20AC, U+2122; }
+@font-face { font-family: 'Gluten Variable'; src: url(../fonts/gluten-latin-ext.woff2) format('woff2'); font-weight: 500 800; font-display: swap; unicode-range: U+100-17F; }
+@font-face { font-family: 'Onest Variable'; src: url(../fonts/onest-latin.woff2) format('woff2'); font-weight: 400 650; font-display: swap; unicode-range: U+0-FF, U+2013-201E, U+2026, U+20AC, U+2122; }
+@font-face { font-family: 'Onest Variable'; src: url(../fonts/onest-latin-ext.woff2) format('woff2'); font-weight: 400 650; font-display: swap; unicode-range: U+100-17F; }

@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../content/flavours';
+import { t } from '../content/words';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// Drawn from real coordinates, 1 unit = 1 metre, north is up. Simplified to the streets a visitor needs.
+---
+<svg viewBox="-318 -268 672 560" role="img" aria-label={t(lang, 'visit.mapAlt')} data-t-aria="visit.mapAlt" class="chalkmap">
+  <defs><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n" /><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.4 2.5" result="m" /><feComposite in="SourceGraphic" in2="m" operator="in" result="g" /><feDisplacementMap in="g" in2="n" scale="2.4" /></filter></defs>
+  <g filter="url(#chalk)" fill="none" stroke="#f5f1e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-92-262c4 50 6 96 22 150M-46-262c6 60 14 104 30 132 32 54 100 120 140 210 22 52 34 104 42 190M-62-88c18 50 66 96 92 158 26 60 32 120 34 210" />
+    <path d="M-70-112c-50 8-110 20-184 26M-62-88c-54 8-118 20-190 25" />
+    <path d="M128 78c42-8 88-14 142-18M116 52c44-10 96-18 152-22M10 34c-50 12-160 34-262 44M22 60c-54 14-150 34-270 44" stroke-width="2.6" opacity=".55" />
+    <g stroke-width="3.4"><path d="M22-2h44v24H22zM28-2v-14h32v14M34-16c0-15 20-15 20 0M44-27v-8M30 22V8h6v14M41 22V8h6v14M52 22V8h6v14" /></g>
+    <g stroke-width="3.4"><path d="M78 226v-34l22-16 22 16v34zM100 176v-26l5-12 5 12v30M94 226v-16c0-9 12-9 12 0v16M78 192l-7-3v37M122 192l8-3v37" /></g>
+  </g>
+  <g class="here">
+    <circle cx="-78" cy="-92" r="25" />
+    <path d="M-77-91c1-2 5-1 5 2 0 5-7 7-11 3-6-5-3-15 5-17 11-2 18 6 17 16" />
+    <path d="M-92-126c-6-8 6-12 0-22M-76-128c-7-9 7-14 0-26M-60-126c-6-8 6-12 0-22" class="steam" />
+  </g>
+  <g class="names">
+    <text x="-128" y="-26" text-anchor="middle">Poštová</text>
+    <text transform="translate(-24 -214) rotate(76)">Hlavná</text>
+    <text x="112" y="16" data-t="map.theatre">{t(lang, 'map.theatre')}</text>
+    <text x="20" y="250" text-anchor="end" data-t="map.cathedral">{t(lang, 'map.cathedral')}</text>
+    <text x="-122" y="-132" text-anchor="end" class="us" data-t="map.us">{t(lang, 'map.us')}</text>
+  </g>
+</svg>

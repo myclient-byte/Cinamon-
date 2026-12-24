@@ -1,0 +1,58 @@
+---
+import '../styles/fonts.css';
+import '../styles/site.css';
+import gl from '../fonts/gluten-latin.woff2?url';
+import gx from '../fonts/gluten-latin-ext.woff2?url';
+import ol from '../fonts/onest-latin.woff2?url';
+import type { Lang } from '../content/flavours';
+import { flavours } from '../content/flavours';
+import { site } from '../content/site';
+import { t } from '../content/words';
+interface Props { lang: Lang; title?: string; path: string; bodyClass?: string; is404?: boolean }
+const { lang, title = t(lang, 'meta.title'), path, bodyClass, is404 = false } = Astro.props;
+const text = t(lang, 'meta.text');
+const url = (l: Lang) => new URL((l === 'sk' ? '/' : '/en/') + path, Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const menuUrl = new URL(lang === 'sk' ? '/menu/' : '/en/menu/', Astro.site).href;
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Bakery', name: site.name, url: homeUrl, telephone: site.phone, priceRange: '€',
+  image: new URL('/img/share.jpg', Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: '040 01', addressLocality: 'Košice', addressCountry: 'SK' },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  openingHoursSpecification: Object.entries(site.hours).filter(([, h]) => h).map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: days[+d], opens: h![0], closes: h![1] })),
+  sameAs: [site.instagram, site.facebook],
+  hasMenu: { '@type': 'Menu', url: menuUrl, hasMenuItem: flavours.map((f) => ({ '@type': 'MenuItem', name: f.name[lang], description: f.text[lang], offers: { '@type': 'Offer', price: f.price.toFixed(2), priceCurrency: 'EUR' } })) },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={text} />
+    {(site.demo || is404) && <meta name="robots" content="noindex, nofollow" />}
+    {!is404 && <link rel="canonical" href={url(lang)} />}
+    {!is404 && <link rel="alternate" hreflang="sk" href={url('sk')} />}
+    {!is404 && <link rel="alternate" hreflang="en" href={url('en')} />}
+    {!is404 && <link rel="alternate" hreflang="x-default" href={url('sk')} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={text} />
+    {!is404 && <meta property="og:url" content={url(lang)} />}
+    <meta property="og:locale" content={lang === 'sk' ? 'sk_SK' : 'en_GB'} />
+    <meta property="og:image" content={new URL('/img/share.jpg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1b1a18" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={gl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={gx} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={ol} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#obsah" data-t="skip">{t(lang, 'skip')}</a>
+    <slot />
+  </body>
+</html>

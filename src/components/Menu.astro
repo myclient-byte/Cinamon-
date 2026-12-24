@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from './Mark.astro';
+import { flavours, type Lang } from '../content/flavours';
+import { site } from '../content/site';
+import { price, t } from '../content/words';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other = lang === 'sk' ? '/en/menu/' : '/menu/';
+---
+<Base lang={lang} title={t(lang, 'meta.menu')} path="menu/" bodyClass="plain">
+  <main class="menu" id="obsah">
+    <div class="top"><Mark href={lang === 'sk' ? '/' : '/en/'} /><a class="lang" href={other}>{t(lang, 'lang.label')}</a></div>
+    <h1>{t(lang, 'menu.title')}</h1>
+    <p class="lead">{t(lang, 'pick.allergens')}</p>
+    <ul>
+      {flavours.map((f) => (
+        <li>
+          <img src={`/img/rolls/${f.id}-s.webp`} width="88" height="72" alt="" loading="lazy" />
+          <h3>{f.name[lang]}</h3><strong>{price(lang, f.price)}</strong>
+          <p>{f.text[lang]}</p>
+        </li>
+      ))}
+    </ul>
+    <h2>{t(lang, 'menu.drinks')}</h2>
+    <p>{t(lang, 'visit.drinksText')} {t(lang, 'menu.atCounter')}</p>
+    <h2>{t(lang, 'visit.hours')}</h2>
+    <p>{t(lang, 'visit.week')} 12.00 – 18.30<br />{t(lang, 'visit.weekend')} 11.00 – 18.00</p>
+    <p style="margin-top:2rem"><a href={`tel:${site.phone}`}>{site.phoneShown}</a>, {site.street}, {site.city}</p>
+  </main>
+</Base>

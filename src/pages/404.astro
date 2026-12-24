@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../content/words';
+---
+<Base lang="sk" path="" title={t('sk', '404.title')} bodyClass="plain" is404>
+  <main class="menu" id="obsah">
+    <img src="/img/rolls/cream-dream.webp" width="760" height="620" alt="" style="width:min(20rem,70vw);rotate:24deg;margin:3rem 0 1rem" />
+    <h1 style="font-size:clamp(2.2rem,8vw,4rem)">{t('sk', '404.title')}</h1>
+    <p class="lead">{t('sk', '404.text')}</p>
+    <a class="btn chalky" href="/">{t('sk', 'menu.back')}</a>
+  </main>
+</Base>

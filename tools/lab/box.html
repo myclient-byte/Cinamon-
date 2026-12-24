@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf8"><title>stage</title><style>body{margin:0;background:#f0701f}canvas{display:block;width:760px;height:620px}</style><body><canvas id="c"></canvas><script type="module">
+import { createBox } from '../../src/three/box.ts'; import { flavours } from '../../src/content/flavours.ts';
+const n=+(new URLSearchParams(location.search).get('n')??6);
+const s = createBox({canvas:document.getElementById('c'), small:false, still:false, stickerFont:'Verdana', logo:null, onTap(){}});
+s.freeze(); s.setSize(n); s.fill(Array.from({length:n},(_,i)=>i==n-1&&n<9?null:{flavour:flavours[(i*3+1)%10],hearts:i==1})); window.s=s; document.title='done';
+</script>
